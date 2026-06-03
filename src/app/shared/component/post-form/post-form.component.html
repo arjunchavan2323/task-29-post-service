@@ -1,0 +1,26 @@
+<mat-card>
+    <form #postfoen="ngForm" (ngSubmit)="onsubmitpost()">
+        <h1 class="text-center">
+            {{isineditmode ? "Update" :'Add Post'}}
+        </h1>
+    <div class="form-group">
+
+        <label for="">title</label>
+        <input type="text" class="form-control" name="title" ngModel required>
+    </div>
+
+    <div class="form-group">
+
+        <label for="">body</label>
+        <input type="text" class="form-control" name="body" ngModel required>
+    </div>
+
+    <button mat-raised-button color="primary" [disabled]="postfoen.invalid" *ngIf="!isineditmode" class="w-100">
+        Add post
+    </button>
+    <button mat-raised-button color="primary" [disabled]="postfoen.invalid"
+    (click)="onupdate()" *ngIf="isineditmode" class="w-100">
+        Update post
+    </button>
+</form>
+</mat-card>
